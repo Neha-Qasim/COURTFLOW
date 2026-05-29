@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="30.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.UpdateLawyerStatusController">
+    <padding>
+        <Insets top="60.0" right="50.0" bottom="50.0" left="50.0" />
+    </padding>
+    <children>
+
+        <VBox alignment="CENTER" spacing="8.0">
+            <children>
+                <Label text="Manage Lawyer Status" textFill="#2e7d32">
+                    <font><Font name="System Bold" size="26.0" /></font>
+                </Label>
+                <Label text="Activate or Deactivate practitioner legal licenses context system-wide" textFill="#757575">
+                    <font><Font size="14.0" /></font>
+                </Label>
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER" spacing="15.0">
+            <padding>
+                <Insets top="20.0" />
+            </padding>
+            <children>
+                <Label text="Enter Target License ID *" textFill="#212121">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                </Label>
+                <TextField fx:id="licenseInputField" promptText="e.g. Pbc-2024-12345" prefHeight="40.0" prefWidth="280.0" style="-fx-background-radius: 4; -fx-border-color: #bdbdbd; -fx-border-radius: 4;" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="15.0">
+            <children>
+                <Button fx:id="proceedButton" text="PROCEED TO CHANGE STATUS" prefHeight="44.0" prefWidth="240.0" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-cursor: hand;" />
+                <Button fx:id="clearButton" text="Clear" prefHeight="44.0" prefWidth="90.0" style="-fx-background-color: white; -fx-text-fill: #757575; -fx-background-radius: 6; -fx-border-color: #bdbdbd; -fx-border-radius: 6; -fx-cursor: hand;" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

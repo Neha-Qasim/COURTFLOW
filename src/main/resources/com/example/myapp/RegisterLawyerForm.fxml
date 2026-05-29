@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="25.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.RegisterLawyerController">
+    <padding>
+        <Insets bottom="30.0" left="50.0" right="50.0" top="40.0" />
+    </padding>
+    <children>
+
+        <VBox alignment="CENTER" spacing="5.0">
+            <children>
+                <Label text="Register Court Advocate" textFill="#2e7d32">
+                    <font><Font name="System Bold" size="24.0" /></font>
+                </Label>
+                <Label text="Enter professional credentials to map the advocate into the judicial directory" textFill="#757575">
+                    <font><Font size="13.0" /></font>
+                </Label>
+            </children>
+        </VBox>
+
+        <GridPane alignment="CENTER" hgap="15.0" vgap="15.0">
+            <children>
+                <Label text="License Number (PK) *" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Label>
+                <TextField fx:id="licenseField" promptText="e.g. Pbc-2024-12345 or Sbc-2023-9876" prefHeight="38.0" prefWidth="320.0" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                <Label text="Lawyer Full Name *" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Label>
+                <TextField fx:id="nameField" promptText="Enter advocate full name" prefHeight="38.0" prefWidth="320.0" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                <Label text="Specialization Area *" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Label>
+                <ComboBox fx:id="specializationBox" promptText="Select Area of Law" prefHeight="38.0" prefWidth="320.0" style="-fx-background-color: white; -fx-border-color: #bdbdbd; -fx-border-radius: 5;" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                <Label text="Associated Law Firm" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Label>
+                <TextField fx:id="firmField" promptText="Chamber or Law Firm name (Optional)" prefHeight="38.0" prefWidth="320.0" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                <Label text="Years of Practice" GridPane.rowIndex="4" GridPane.columnIndex="0">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Label>
+                <TextField fx:id="experienceField" promptText="e.g. 8" prefHeight="38.0" prefWidth="320.0" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+            </children>
+        </GridPane>
+
+        <HBox alignment="CENTER" spacing="15.0">
+            <children>
+                <Button fx:id="submitButton" text="REGISTER ADVOCATE" prefHeight="42.0" prefWidth="200.0" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-cursor: hand;" />
+                <Button fx:id="resetButton" text="Reset Form" prefHeight="42.0" prefWidth="100.0" style="-fx-background-color: white; -fx-text-fill: #757575; -fx-background-radius: 6; -fx-border-color: #bdbdbd; -fx-border-radius: 6; -fx-cursor: hand;" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

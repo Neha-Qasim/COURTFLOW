@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="650.0" prefWidth="1030.0" style="-fx-background-color: white; -fx-background: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.AddJudgeController" >
+    <content>
+        <VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: white;">
+            <padding>
+                <Insets bottom="40.0" left="50.0" right="50.0" top="30.0" />
+            </padding>
+            <children>
+                <Label text="REGISTER NEW JUDGE" textFill="#2E7D32">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="10.0" />
+                    </VBox.margin>
+                </Label>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="User ID (Unique Username/Key)*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="userIdField" prefHeight="40.0" promptText="e.g., J_050" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Full Name*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="userNameField" prefHeight="40.0" promptText="Enter judge's complete name" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Contact Number" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="contactField" prefHeight="40.0" promptText="e.g., +923xxxxxxxxx" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Password*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <PasswordField fx:id="passwordField" prefHeight="40.0" promptText="Assign a secure password" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Assign Court (Mandatory)*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <ComboBox fx:id="courtComboBox" prefHeight="40.0" prefWidth="500.0" promptText="-- Select Registered Court --" style="-fx-background-color: white; -fx-border-color: #81C784; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Qualification*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="qualificationField" prefHeight="40.0" promptText="e.g., LL.M, Ph.D. in Law" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Specialization*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="specializationField" prefHeight="40.0" promptText="e.g., Civil Law, Criminal Law" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <VBox maxWidth="500.0" spacing="5.0">
+                    <children>
+                        <Label text="Experience (Years)*" textFill="#424242">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="experienceField" prefHeight="40.0" promptText="e.g., 10" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <Button fx:id="addJudgeButton" mnemonicParsing="false" prefHeight="45.0" prefWidth="220.0" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;" text="REGISTER JUDGE">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets top="20.0" />
+                    </VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

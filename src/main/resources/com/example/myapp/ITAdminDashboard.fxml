@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainBorderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.ITAdminDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="1280.0" spacing="20.0" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets left="30.0" right="30.0" />
+            </padding>
+            <children>
+                <Label fx:id="dateLabel" text="May 27, 2026" textFill="#757575">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="IT Admin Dashboard" textFill="#424242">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="adminNameLabel" text="IT ADMIN NAME" textFill="#2E7D32">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <Button fx:id="logoutButton" mnemonicParsing="false" style="-fx-background-color: #FF5252; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="LOGOUT">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                    </padding>
+                </Button>
+            </children>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="15.0" style="-fx-background-color: #C8E6C9;" prefWidth="200.0">
+            <padding>
+                <Insets top="20.0" right="10.0" bottom="20.0" left="10.0"/>
+            </padding>
+            <children>
+                <Button fx:id="dashboardButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="DASHBOARD HOME">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+
+                <Button fx:id="addCourtButton" onAction="#handleAddCourtMenuClick" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="ADD A COURT">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+
+                <Button fx:id="addJudgeButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="ADD A JUDGE">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+
+                <Button fx:id="addStenographerButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="ADD A STENOGRAPHER">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+
+                <Button fx:id="addAdminButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="ADD AN ADMIN">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+
+                <Button fx:id="changePasswordButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="CHANGE PASSWORD">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+                <Button fx:id="changeStatusButton" onAction="#handleChangeStatusMenuClick" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="CHANGE STATUS">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Button>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: white; -fx-background: white; -fx-border-color: white;" BorderPane.alignment="CENTER">
+            <content>
+                <VBox alignment="TOP_LEFT" spacing="35.0" style="-fx-background-color: white;">
+                    <padding>
+                        <Insets top="30.0" right="30.0" bottom="30.0" left="40.0" />
+                    </padding>
+                    <children>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label fx:id="welcomeLabel" text="Welcome, IT ADMIN" textFill="#2c3e50">
+                                    <font><Font name="System Bold" size="26.0" /></font>
+                                </Label>
+                                <Label text="System status overview and core metrics log context" textFill="#95a5a6">
+                                    <font><Font size="13.0" /></font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="20.0" alignment="CENTER_LEFT">
+                            <children>
+                                <VBox prefHeight="130.0" prefWidth="230.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #3498db; -fx-border-radius: 12; -fx-border-width: 4 1 1 1; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 10, 0, 0, 4);">
+                                    <padding><Insets top="15.0" right="15.0" bottom="15.0" left="20.0"/></padding>
+                                    <children>
+                                        <Label text="Total Courts" textFill="#7f8c8d"><font><Font name="System Bold" size="14.0"/></font></Label>
+                                        <Region VBox.vgrow="ALWAYS" />
+                                        <Label fx:id="courtCountLabel" text="0" textFill="#2c3e50"><font><Font name="System Bold" size="36.0"/></font></Label>
+                                    </children>
+                                </VBox>
+
+                                <VBox prefHeight="130.0" prefWidth="230.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #9b59b6; -fx-border-radius: 12; -fx-border-width: 4 1 1 1; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 10, 0, 0, 4);">
+                                    <padding><Insets top="15.0" right="15.0" bottom="15.0" left="20.0"/></padding>
+                                    <children>
+                                        <Label text="Total Judges" textFill="#7f8c8d"><font><Font name="System Bold" size="14.0"/></font></Label>
+                                        <Region VBox.vgrow="ALWAYS" />
+                                        <Label fx:id="judgeCountLabel" text="0" textFill="#2c3e50"><font><Font name="System Bold" size="36.0"/></font></Label>
+                                    </children>
+                                </VBox>
+
+                                <VBox prefHeight="130.0" prefWidth="230.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #1abc9c; -fx-border-radius: 12; -fx-border-width: 4 1 1 1; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 10, 0, 0, 4);">
+                                    <padding><Insets top="15.0" right="15.0" bottom="15.0" left="20.0"/></padding>
+                                    <children>
+                                        <Label text="Court Admins" textFill="#7f8c8d"><font><Font name="System Bold" size="14.0"/></font></Label>
+                                        <Region VBox.vgrow="ALWAYS" />
+                                        <Label fx:id="adminCountLabel" text="0" textFill="#2c3e50"><font><Font name="System Bold" size="36.0"/></font></Label>
+                                    </children>
+                                </VBox>
+
+                                <VBox prefHeight="130.0" prefWidth="230.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #f1c40f; -fx-border-radius: 12; -fx-border-width: 4 1 1 1; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 10, 0, 0, 4);">
+                                    <padding><Insets top="15.0" right="15.0" bottom="15.0" left="20.0"/></padding>
+                                    <children>
+                                        <Label text="Stenographers" textFill="#7f8c8d"><font><Font name="System Bold" size="14.0"/></font></Label>
+                                        <Region VBox.vgrow="ALWAYS" />
+                                        <Label fx:id="stenoCountLabel" text="0" textFill="#2c3e50"><font><Font name="System Bold" size="36.0"/></font></Label>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

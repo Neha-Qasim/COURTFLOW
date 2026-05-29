@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="650.0" prefWidth="1030.0" spacing="25.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.AddCourtController">
+    <padding>
+        <Insets bottom="50.0" left="100.0" right="100.0" top="50.0" />
+    </padding>
+    <children>
+        <Label text="Add New Court Details" textFill="#2e7d32">
+            <font>
+                <Font name="System Bold" size="32.0" />
+            </font>
+            <VBox.margin>
+                <Insets bottom="20.0" />
+            </VBox.margin>
+        </Label>
+
+        <VBox maxWidth="500.0" spacing="10.0">
+            <children>
+                <Label text="Court Name" textFill="#424242">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="courtNameField" prefHeight="45.0" promptText="Enter court name (e.g. Rawalpindi District Court)" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 5; -fx-padding: 10;" />
+            </children>
+        </VBox>
+
+        <VBox maxWidth="500.0" spacing="10.0">
+            <children>
+                <Label text="District" textFill="#424242">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="districtField" prefHeight="45.0" promptText="Enter district name (e.g. Rawalpindi)" style="-fx-background-color: white; -fx-border-color: #E0E0E0; -fx-border-radius: 5; -fx-padding: 10;" />
+            </children>
+        </VBox>
+
+        <Button fx:id="addCourtButton" mnemonicParsing="false" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand;" text="ADD COURT">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+            <VBox.margin>
+                <Insets top="30.0" />
+            </VBox.margin>
+        </Button>
+    </children>
+</VBox>
+

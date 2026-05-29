@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="30.0" style="-fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.EnterPartyFormController">
+    <padding>
+        <Insets bottom="40.0" left="50.0" right="50.0" top="40.0" />
+    </padding>
+    <children>
+
+        <VBox alignment="CENTER" spacing="5.0">
+            <children>
+                <Label text="Register New Case Party" textFill="#27ae60">
+                    <font>
+                        <Font name="System Bold" size="26.0" />
+                    </font>
+                </Label>
+                <Label text="Enter system profile credentials and legal entity classifications" textFill="#7f8c8d">
+                    <font>
+                        <Font size="13.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+
+        <GridPane hgap="30.0" maxWidth="800.0" vgap="25.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <children>
+                        <HBox spacing="3.0">
+                            <children>
+                                <Label text="Party Name" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                <Label text="*" textFill="#e74c3c"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            </children>
+                        </HBox>
+                        <TextField fx:id="txtName" prefHeight="38.0" promptText="Enter full name" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-padding: 0 10 0 10;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <children>
+                        <HBox spacing="3.0">
+                            <children>
+                                <Label text="CNIC (13 Digits)" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                <Label text="*" textFill="#e74c3c"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            </children>
+                        </HBox>
+                        <TextField fx:id="txtCNIC" prefHeight="38.0" promptText="e.g. 3740512345678" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-padding: 0 10 0 10;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <children>
+                        <Label text="Email Address" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <TextField fx:id="txtEmail" prefHeight="38.0" promptText="e.g. party@example.com" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-padding: 0 10 0 10;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <Label text="Address" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <TextField fx:id="txtAddress" prefHeight="38.0" promptText="Enter residential address" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-padding: 0 10 0 10;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <children>
+                        <HBox spacing="3.0">
+                            <children>
+                                <Label text="Date of Birth" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                <Label text="*" textFill="#e74c3c"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            </children>
+                        </HBox>
+                        <DatePicker fx:id="dpDOB" maxWidth="1.7976931348623157E308" prefHeight="38.0" promptText="Select DOB" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <HBox spacing="3.0">
+                            <children>
+                                <Label text="Select System Role" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                <Label text="*" textFill="#e74c3c"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            </children>
+                        </HBox>
+                        <ComboBox fx:id="cmbRole" maxWidth="1.7976931348623157E308" onAction="#handleRoleSelection" prefHeight="38.0" promptText="Choose Role" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Plaintiff" />
+                                    <String fx:value="Defendant" />
+                                    <String fx:value="Witness" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="vboxDefendantFields" managed="false" spacing="6.0" visible="false" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                    <children>
+                        <HBox spacing="3.0">
+                            <children>
+                                <Label text="Defendant Appearance Status" textFill="#2c3e50"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                <Label text="*" textFill="#e74c3c"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            </children>
+                        </HBox>
+                        <ComboBox fx:id="cmbAppearance" maxWidth="1.7976931348623157E308" prefHeight="38.0" promptText="Select Appearance" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Appeared" />
+                                    <String fx:value="Absent" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </children>
+                </VBox>
+
+            </children>
+        </GridPane>
+
+        <HBox alignment="CENTER" maxWidth="800.0" spacing="20.0">
+            <children>
+                <Button fx:id="btnSubmit" mnemonicParsing="false" onAction="#handlePartyRegistration" prefHeight="40.0" prefWidth="250.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;" text="REGISTER PARTY">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Button>
+                <Button fx:id="btnClear" mnemonicParsing="false" onAction="#handleClearForm" prefHeight="40.0" prefWidth="140.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-text-fill: #7f8c8d; -fx-cursor: hand;" text="Clear Fields">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Button>
+            </children>
+            <VBox.margin>
+                <Insets top="15.0" />
+            </VBox.margin>
+        </HBox>
+
+    </children>
+</VBox>

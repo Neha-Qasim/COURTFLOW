@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="25.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.AddAdminController">
+    <padding>
+        <Insets bottom="40.0" left="50.0" right="50.0" top="40.0" />
+    </padding>
+    <children>
+
+        <VBox alignment="CENTER" spacing="5.0">
+            <children>
+                <Label text="Register New Court Admin" textFill="#2e7d32">
+                    <font>
+                        <Font name="System Bold" size="26.0" />
+                    </font>
+                </Label>
+                <Label text="Assign administrative roles and system access credentials" textFill="#757575">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+
+        <GridPane hgap="20.0" vgap="20.0" alignment="CENTER">
+            <children>
+                <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <children>
+                        <Label text="Admin User ID (Username) *"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <TextField fx:id="userIdField" promptText="e.g. admin_east_01" prefHeight="40.0" prefWidth="280.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <children>
+                        <Label text="Full Legal Name *"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <TextField fx:id="userNameField" promptText="Enter full name" prefHeight="40.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <children>
+                        <Label text="Contact Number"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <TextField fx:id="contactField" promptText="e.g. +92300XXXXXXX" prefHeight="40.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <children>
+                        <Label text="Access Password *"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <PasswordField fx:id="passwordField" promptText="Enter secure password" prefHeight="40.0" prefWidth="280.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <Label text="Administrative Designation *"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <TextField fx:id="designationField" promptText="e.g. Senior Superintendent" prefHeight="40.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <Label text="Assign to Court Context *"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <ComboBox fx:id="courtComboBox" promptText="Select Target Court" prefHeight="40.0" prefWidth="280.0" />
+                    </children>
+                </VBox>
+            </children>
+        </GridPane>
+
+        <HBox alignment="CENTER" spacing="25.0">
+            <padding><Insets top="20.0"/></padding>
+            <children>
+                <Button fx:id="registerButton" text="CREATE ADMIN ACCOUNT" prefHeight="45.0" prefWidth="240.0" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 10; -fx-cursor: hand; -fx-font-weight: bold; -fx-font-size: 14px;" />
+                <Button fx:id="clearButton" text="Reset Form" prefHeight="45.0" prefWidth="120.0" style="-fx-background-color: white; -fx-text-fill: #757575; -fx-background-radius: 10; -fx-border-color: #bdbdbd; -fx-border-radius: 10; -fx-cursor: hand;" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>
