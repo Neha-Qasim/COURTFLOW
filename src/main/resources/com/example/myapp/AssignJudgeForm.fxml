@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" style="-fx-background-color: white;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.myapp.AssignJudgeController">
+
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="Assign Judge to Case" textFill="#2E7D32">
+        <font><Font name="System Bold" size="24.0" /></font>
+    </Label>
+
+    <HBox spacing="30">
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Select Case *" />
+            <TableView fx:id="tableCases" prefHeight="300" prefWidth="400">
+                <columns>
+                    <TableColumn fx:id="colCaseId" prefWidth="60" text="ID" />
+                    <TableColumn fx:id="colCaseTitle" prefWidth="240" text="Case Title" />
+                    <TableColumn fx:id="colCaseStatus" prefWidth="100" text="Status" />
+                </columns>
+            </TableView>
+        </VBox>
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Select Judge *" />
+            <TableView fx:id="tableJudges" prefHeight="300" prefWidth="350">
+                <columns>
+                    <TableColumn fx:id="colJudgeId" prefWidth="150" text="Judge ID" />
+                    <TableColumn fx:id="colJudgeSpec" prefWidth="200" text="Specialization" />
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <GridPane vgap="15" hgap="20">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <TextField fx:id="txtCaseId" promptText="Selected Case ID" editable="false" GridPane.rowIndex="0" prefHeight="40"/>
+        <TextField fx:id="txtJudgeId" promptText="Selected Judge ID" editable="false" GridPane.rowIndex="1" prefHeight="40"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button fx:id="btnAssign" text="ASSIGN JUDGE" onAction="#handleAssign"
+                style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-padding: 10 25 10 25; -fx-cursor: hand;" />
+        <Button text="Reset Form" onAction="#handleReset"
+                style="-fx-background-color: transparent; -fx-border-color: #BDBDBD; -fx-border-radius: 5; -fx-padding: 10 25 10 25; -fx-cursor: hand;" />
+    </HBox>
+</VBox>

@@ -74,6 +74,12 @@
                     <font><Font name="System Bold" size="11.0" /></font>
                 </Button>
 
+                <Button fx:id="btnEvidence" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0"
+                        style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;"
+                        text="UPLOAD EVIDENCE">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Button>
+
                 <Button fx:id="createRosterButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: white; -fx-text-fill: #2E7D32; -fx-background-radius: 8; -fx-border-color: #2E7D32; -fx-border-radius: 8; -fx-cursor: hand;" text="CREATE ROSTER">
                     <font><Font name="System Bold" size="12.0" /></font>
                 </Button>

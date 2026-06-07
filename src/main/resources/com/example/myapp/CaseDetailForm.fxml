@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.myapp.CaseDetailController"
+            style="-fx-background-color: #F8F9FA;">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <top>
+        <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 25; -fx-background-radius: 12;
+                     -fx-border-color: #E1E4E8; -fx-border-radius: 12; -fx-border-width: 1;">
+            <Label fx:id="lblTitle" style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #1A202C;"/>
+            <Label fx:id="lblDesc" style="-fx-font-size: 14px; -fx-text-fill: #4A5568; -fx-padding: 5 0 0 0;"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" style="-fx-padding: 25 25 0 0;">
+            <Button text="View Parties" onAction="#viewPartyDetails"
+                    style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;
+                       -fx-background-radius: 5; -fx-pref-width: 160; -fx-padding: 10; -fx-cursor: hand;"/>
+
+            <Button text="View Hearings" onAction="#viewFullHearingHistory"
+                    style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;
+                       -fx-background-radius: 5; -fx-pref-width: 160; -fx-padding: 10; -fx-cursor: hand;"/>
+
+            <ComboBox fx:id="docSelector" promptText="Select Document" onAction="#handleDocumentSelection"
+                      style="-fx-background-radius: 6; -fx-pref-width: 160; -fx-padding: 5;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="detailWorkspace"
+                   style="-fx-background-color: #FFFFFF; -fx-background-radius: 12;
+                          -fx-border-color: #E1E4E8; -fx-border-width: 1; -fx-padding: 20;">
+            <Label text="Select an option from the sidebar to view details"
+                   style="-fx-text-fill: #A0AEC0; -fx-font-style: italic;"/>
+        </StackPane>
+    </center>
+</BorderPane>

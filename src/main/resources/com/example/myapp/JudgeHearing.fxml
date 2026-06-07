@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.myapp.JudgeHearingController">
+
+    <Label text="Judicial Chamber" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <TextArea fx:id="judgeNotesArea" promptText="Enter final hearing notes/remarks here..." prefHeight="200"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnAdjourn" text="Adjourn Case" onAction="#handleAdjourn"
+                style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
+        <Button fx:id="btnDecide" text="Final Judgment" onAction="#handleDecide"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-width: 2;"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.myapp.AdjournController">
+
+    <Label text="Adjournment Details" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Label text="Next Hearing Date"/>
+    <DatePicker fx:id="adjDatePicker" promptText="Select Next Hearing Date" maxWidth="Infinity"/>
+
+    <Label text="New Time Slot"/>
+    <TextField fx:id="newTimeslotField" promptText="e.g. 10:00 AM - 11:00 AM" maxWidth="Infinity"/>
+
+    <Label text="Reason for Adjournment"/>
+    <TextArea fx:id="adjReasonArea" promptText="Reason for adjournment..." prefHeight="100"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Confirm Adjournment" onAction="#handleConfirm"
+                style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" style="-fx-background-color: #ffffff; -fx-padding: 30px; -fx-border-color: #2e7d32; -fx-border-width: 2px; -fx-border-radius: 5px;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myapp.RentalAgreementFormController">
+    <Label text="Property Lease Rental Agreement" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" />
+    <GridPane hgap="15.0" vgap="12.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="180" prefWidth="200" />
+            <ColumnConstraints minWidth="220" prefWidth="260" />
+        </columnConstraints>
+
+        <Label text="Case ID: *" style="-fx-font-weight: bold;" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCaseId" style="-fx-border-color: #a5d6a7;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Stenographer ID: *" style="-fx-font-weight: bold;" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtStenoId" style="-fx-border-color: #a5d6a7;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Address: *" style="-fx-font-weight: bold;" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtAddress" style="-fx-border-color: #a5d6a7;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Monthly Rent: *" style="-fx-font-weight: bold;" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtMonthlyRent" style="-fx-border-color: #a5d6a7;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Tenancy Start Date: *" style="-fx-font-weight: bold;" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="dateTenancy" style="-fx-border-color: #a5d6a7;" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Plaintiff ID: *" style="-fx-font-weight: bold;" GridPane.rowIndex="5"/>
+        <TextField fx:id="txtPlaintiffId" editable="false" style="-fx-background-color: #f8fcf5; -fx-border-color: #c8e6c9;" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Defendant ID: *" style="-fx-font-weight: bold;" GridPane.rowIndex="6"/>
+        <TextField fx:id="txtDefendantId" editable="false" style="-fx-background-color: #f8fcf5; -fx-border-color: #c8e6c9;" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <Label text="Description/Terms: *" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="txtDescription" prefHeight="70.0" style="-fx-border-color: #a5d6a7;"/>
+
+    <HBox spacing="10.0">
+        <Button fx:id="btnSubmit" text="Save Rental Agreement" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10px 20px;" />
+        <Button text="Clear" onAction="#clearFields" style="-fx-background-color: #757575; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10px 20px;" />
+    </HBox>
+</VBox>

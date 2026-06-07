@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding: 20;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.myapp.StenoHearingController">
+
+    <Label text="Stenographer Statements Entry"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TextArea fx:id="witnessArea" promptText="Witness Statements" prefHeight="100"/>
+    <TextArea fx:id="plaintiffArea" promptText="Plaintiff Statements" prefHeight="100"/>
+    <TextArea fx:id="defendantArea" promptText="Defendant Statements" prefHeight="100"/>
+
+    <Button fx:id="btnSubmit" text="Submit Statements"
+            onAction="#handleStenoSubmit"
+            style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+</VBox>

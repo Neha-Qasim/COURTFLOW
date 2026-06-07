@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" style="-fx-background-color: white;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.myapp.RosterController">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;"
+           text="Assign Case to Daily Roster" />
+
+    <Label text="Step 1: Select an Assignment" />
+    <TableView fx:id="tableAssignments" prefHeight="180.0" prefWidth="600.0" />
+
+    <Label text="Step 2: Enter Scheduling Details" />
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="250.0" />
+        </columnConstraints>
+        <TextField fx:id="txtCaseId" editable="false" promptText="Case ID" GridPane.rowIndex="0" />
+        <TextField fx:id="txtJudgeId" editable="false" promptText="Judge ID" GridPane.rowIndex="1" />
+        <TextField fx:id="txtCourtId" promptText="Court ID" GridPane.rowIndex="2" />
+        <DatePicker fx:id="datePicker" promptText="Select Date" GridPane.rowIndex="3" />
+        <TextField fx:id="txtTimeSlot" promptText="Time Slot (e.g. 10:00 AM)" GridPane.rowIndex="4" />
+    </GridPane>
+
+    <Button onAction="#handlePublish"
+            style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-padding: 8 20 8 20;"
+            text="PUBLISH ROSTER" />
+
+    <Label style="-fx-font-weight: bold;" text="Today's Published Schedule:" />
+    <TableView fx:id="tablePublished" prefHeight="180.0" prefWidth="600.0" />
+</VBox>

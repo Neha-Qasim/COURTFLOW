@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.myapp.HearingCardController"
+      fx:id="cardRoot" spacing="10"
+      style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;
+             -fx-border-color: #E0E0E0; -fx-border-radius: 10;
+             -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);">
+
+    <Label fx:id="dateLabel" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2E7D32;"/>
+    <Label fx:id="statusLabel" style="-fx-font-style: italic;"/>
+
+    <TextArea fx:id="notesArea" editable="false" promptText="Notes" prefRowCount="3" wrapText="true"/>
+    <TextArea fx:id="witnessArea" editable="false" promptText="Witness Statements" prefRowCount="3" wrapText="true"/>
+    <TextArea fx:id="plaintiffArea" editable="false" promptText="Plaintiff Statements" prefRowCount="2" wrapText="true"/>
+    <TextArea fx:id="defendantArea" editable="false" promptText="Defendant Statements" prefRowCount="2" wrapText="true"/>
+
+    <Label fx:id="adjLabel" style="-fx-text-fill: #D32F2F; -fx-font-weight: bold;" wrapText="true"/>
+</VBox>

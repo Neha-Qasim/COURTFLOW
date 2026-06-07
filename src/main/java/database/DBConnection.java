@@ -12,7 +12,7 @@ public class DBConnection {
             "system";
 
     private static final String PASSWORD =
-            "@bdulW@h@b61";
+            "Nra@1218";
 
 
 

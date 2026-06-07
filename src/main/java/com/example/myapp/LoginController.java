@@ -11,9 +11,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.Types;
+import java.io.IOException;
+import java.sql.*;
 
 public class LoginController {
 
@@ -27,6 +26,9 @@ public class LoginController {
     }
 
     private void login() {
+        System.out.println("IT ADMIN HASH: " + PasswordUtil.hashPassword("password"));
+        System.out.println("JUDGE HASH: " + PasswordUtil.hashPassword("judge123"));
+        System.out.println("STENO HASH: " + PasswordUtil.hashPassword("steno123"));
         String id = IDField.getText().trim();
         String enteredPassword = PasswordField.getText().trim();
 
@@ -73,11 +75,14 @@ public class LoginController {
                         switchToITAdminDashboard(fullName);
                     }
                     else if (role.equalsIgnoreCase("STENOGRAPHER")) {
-                        switchToStenoDashboard(fullName);
+                        switchToStenoDashboard(fullName,id);
                     }
-                    else if (role.equalsIgnoreCase("ADMIN")){
-                        switchToAdminDashboard(fullName);
-
+                    else if (role.equalsIgnoreCase("ADMIN")) {
+                        int courtId = fetchCourtIdForUser(id);
+                        switchToAdminDashboard(fullName, courtId);
+                    }
+                    else if (role.equalsIgnoreCase("JUDGE")) {
+                        switchToJudgeDashboard(fullName, id);
                     }
                     else {
                         showAlert(Alert.AlertType.INFORMATION, "Access Granted", "Welcome " + fullName + " (" + role + ").");
@@ -88,6 +93,16 @@ public class LoginController {
             showAlert(Alert.AlertType.ERROR, "System Error", "An error occurred during authentication.");
             e.printStackTrace();
         }
+    }
+    private int fetchCourtIdForUser(String userId) {
+        String sql = "SELECT COURTID FROM COURT_USER WHERE USER_ID = ?";
+        try (Connection conn = DBConnection.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, userId);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) return rs.getInt("COURTID");
+        } catch (SQLException e) { e.printStackTrace(); }
+        return 0;
     }
 
     private void switchToITAdminDashboard(String userName) {
@@ -111,14 +126,14 @@ public class LoginController {
     /**
      * NEW: Dynamically routes the logged-in user onto the Stenographer operational workspace.
      */
-    private void switchToStenoDashboard(String userName) {
+    private void switchToStenoDashboard(String userName,String id) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("StenographerDashboard.fxml"));
             Parent root = loader.load();
 
             // Injecting live session profile context data inside Steno Controller
             StenographerDashboardController stenoDashboard = loader.getController();
-            stenoDashboard.setStenoData(userName);
+            stenoDashboard.setStenoData(userName,id);
 
             Stage stage = (Stage) LoginButton.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -130,24 +145,37 @@ public class LoginController {
             e.printStackTrace();
         }
     }
-    private void switchToAdminDashboard(String userName) {
+    private void switchToAdminDashboard(String userName, int courtId) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("AdminDashboard.fxml"));
             Parent root = loader.load();
 
-            // Injecting live session profile context data inside Court Admin Controller
-            AdminDashboardController adminDashboard = loader.getController();
-            adminDashboard.setAdminData(userName);
+            // FIX: Pass both name and courtId
+            AdminDashboardController dashboard = loader.getController();
+            dashboard.setAdminData(userName, courtId);
 
             Stage stage = (Stage) LoginButton.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.centerOnScreen();
             stage.show();
-            System.out.println("Navigation successful: Redirected session context to Court Admin Workspace.");
         } catch (Exception e) {
-            showAlert(Alert.AlertType.ERROR, "Navigation Error", "Failed to load the Court Admin dashboard component.");
+            showAlert(Alert.AlertType.ERROR, "Navigation Error", "Failed to load dashboard.");
             e.printStackTrace();
         }
+    }
+    private void switchToJudgeDashboard(String userName, String userId) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("JudgeDashboard.fxml"));
+            Parent root = loader.load();
+
+            JudgeDashboardController controller = loader.getController();
+            controller.setJudgeData(userName, userId); // You need to create this in your new controller
+
+            Stage stage = (Stage) LoginButton.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.centerOnScreen();
+            stage.show();
+        } catch (IOException e) { e.printStackTrace(); }
     }
 
 

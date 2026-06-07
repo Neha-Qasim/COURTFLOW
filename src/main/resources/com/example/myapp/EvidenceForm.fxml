@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" style="-fx-background-color: #ffffff; -fx-padding: 30px; -fx-border-color: #2e7d32; -fx-border-width: 2px; -fx-border-radius: 5px;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.myapp.EvidenceFormController">
+
+    <Label text="Upload Case Evidence" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" />
+
+    <GridPane hgap="15.0" vgap="12.0">
+        <Label text="Case ID: *" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCaseId" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Submitted By (Party ID): *" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtPartyId" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Evidence Type: *" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtEvidenceType" promptText="e.g., PDF, Scan" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <Button text="Select Document File" onAction="#handleFileSelect" style="-fx-background-color: #e8f5e9;"/>
+    <Label fx:id="lblFilePath" text="No file selected" style="-fx-font-style: italic;"/>
+
+    <HBox spacing="10.0">
+        <Button text="Upload Evidence" onAction="#handleUpload" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Clear" onAction="#clearFields" style="-fx-background-color: #757575; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

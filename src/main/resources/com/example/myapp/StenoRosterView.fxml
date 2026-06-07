@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding: 20;" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.myapp.StenoRosterController">
+    <Label text="My Assigned Hearings" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <TableView fx:id="stenoRosterTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="colCase" text="Case ID" prefWidth="100"/>
+            <TableColumn fx:id="colTitle" text="Case Title" prefWidth="200"/>
+            <TableColumn fx:id="colAction" text="Action" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

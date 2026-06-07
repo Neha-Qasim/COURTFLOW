@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.myapp.JudgeProfileController"
+           style="-fx-background-color: #F8F9FA;">
+    <VBox alignment="CENTER" maxWidth="450" maxHeight="500" spacing="15"
+          style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+
+        <Label fx:id="lblName" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+        <Separator/>
+        <GridPane hgap="10" vgap="10">
+            <Label text="Email:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="lblEmail" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Court:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="lblCourt" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Phone:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="lblPhone" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Specialization:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="lblSpecialization" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Qualification:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="lblQualification" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="Experience:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label fx:id="lblExperience" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <Label text="Role:" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <Label fx:id="lblRole" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+</StackPane>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.myapp.CreateSummonController"
+            style="-fx-background-color: #F8F9FA; -fx-padding: 40;">
+    <top>
+        <VBox spacing="10" style="-fx-padding: 0 0 20 0;">
+            <Label text="Issue New Summon" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+        </VBox>
+    </top>
+    <center>
+        <GridPane hgap="15" vgap="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+            <Label text="Judge ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtJudgeId" disable="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Select Defendant:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbDefendant" promptText="Select Defendant" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="250"/>
+
+            <Label text="Select Hearing (Roster):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbRoster" promptText="Select Date/Time" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="250"/>
+
+            <Label text="Delivery Method:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbDelivery" promptText="Select Method" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="250"/>
+
+            <Label text="Reason:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextArea fx:id="txtReason" prefHeight="80" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Button text="Issue Summon" onAction="#handleIssueSummon" GridPane.rowIndex="5" GridPane.columnIndex="1"
+                    style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+        </GridPane>
+    </center>
+</BorderPane>
